@@ -1,0 +1,11 @@
+# This repo is public and every file in it is published.
+# Everything is ignored unless it is listed here.
+/*
+!/.gitignore
+!/index.html
+!/CNAME
+!/README.md
+!/favicon.ico
+!/favicon-32.png
+!/apple-touch-icon.png
+!/assets/
