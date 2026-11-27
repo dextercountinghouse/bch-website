@@ -1,11 +1,43 @@
-# This repo is public and every file in it is published.
-# Everything is ignored unless it is listed here.
+# Allow-list: Git ignores everything in this repo except the files named below.
+# To publish a new file, add a line for it on purpose.
 /*
 !/.gitignore
-!/index.html
+!/404.html
 !/CNAME
-!/README.md
-!/favicon.ico
-!/favicon-32.png
 !/apple-touch-icon.png
+!/favicon.svg
+!/index.html
+!/robots.txt
+!/share.png
+!/sitemap.xml
+
+!/about/
+/about/*
+!/about/index.html
+
 !/assets/
+/assets/*
+!/assets/site.css
+!/assets/site.js
+!/assets/fonts/
+
+!/examples/
+/examples/*
+!/examples/index.html
+
+!/sample-dashboard/
+/sample-dashboard/*
+!/sample-dashboard/index.html
+
+!/what-we-do/
+/what-we-do/*
+!/what-we-do/index.html
+
+!/working-with-us/
+/working-with-us/*
+!/working-with-us/index.html
+
+/assets/fonts/*
+!/assets/fonts/geist-mono.woff2
+!/assets/fonts/geist-pixel.woff2
+!/assets/fonts/newsreader.woff2
