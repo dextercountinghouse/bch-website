@@ -29,7 +29,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
 
-.samplebar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:44px;padding:8px max(2vw,14px);background:#141517;border-bottom:1px solid #303135;color:#A3A4AB;font-size:13px}
+.samplebar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:34px;padding:5px max(2vw,14px);background:#141517;border-bottom:1px solid #303135;color:#A3A4AB;font-size:13px}
 .samplebar a{color:#fff;text-underline-offset:3px}
 .gal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;height:44px;overflow:hidden;padding:6px max(2vw,14px);background:#EDEDED;color:#1C1C1C}
 .gal b{font-weight:600}.gal label{color:#555}.gal small{color:#555;margin-left:auto}
@@ -107,7 +107,7 @@ td .nm{font-weight:500}td .pl{color:var(--mut);font-size:12px;display:block}
 .empty{color:var(--mut);padding:16px 0}
 
 /* home */
-.v-home{grid-template-columns:330px repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(374px,1.45fr) minmax(258px,1fr);
+.v-home{grid-template-columns:330px repeat(3,minmax(0,1fr));grid-template-rows:auto minmax(230px,1.6fr) minmax(160px,1fr);
   grid-template-areas:"note kpi kpi kpi" "note jobs jobs hist" "note hours bids sys"}
 .v-home .note{grid-area:note}.v-home .kpi{grid-area:kpi}.v-home .jobs{grid-area:jobs}.v-home .hist{grid-area:hist}.v-home .hours{grid-area:hours}.v-home .bids{grid-area:bids}.v-home .sys{grid-area:sys}
 .note{gap:16px;overflow:auto}
@@ -183,7 +183,7 @@ dl.kv dt{color:var(--mut);padding:5px 0;border-bottom:1px solid var(--rule)}dl.k
 .det ul{margin:0;padding-left:16px}
 
 /* estimates */
-.v-est{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(300px,1fr) minmax(300px,1.15fr);grid-template-areas:"bids rates" "drivers lib"}
+.v-est{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:minmax(220px,1fr) minmax(220px,1.15fr);grid-template-areas:"bids rates" "drivers lib"}
 .v-est .bidsp{grid-area:bids}.v-est .rates{grid-area:rates}.v-est .drivers{grid-area:drivers}.v-est .lib{grid-area:lib}
 .libtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 .libtools input{flex:1;min-width:160px}
@@ -191,7 +191,7 @@ tr.ex td{white-space:normal;color:var(--mut);font-size:12px;padding-top:0}
 tr.hlr{background:var(--track)}
 
 /* billing */
-.v-bill{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.1fr);grid-template-rows:auto minmax(280px,1fr) minmax(280px,1fr);grid-template-areas:"kpi kpi kpi" "age cust inv" "nb cust inv"}
+.v-bill{grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.1fr);grid-template-rows:auto minmax(200px,1fr) minmax(200px,1fr);grid-template-areas:"kpi kpi kpi" "age cust inv" "nb cust inv"}
 .v-bill .kpi{grid-area:kpi}.v-bill .age{grid-area:age}.v-bill .cust{grid-area:cust}.v-bill .inv{grid-area:inv}.v-bill .nb{grid-area:nb}
 
 /* systems */
@@ -218,7 +218,7 @@ tr.hlr{background:var(--track)}
 .saved{color:var(--mut);font-size:12px;margin-top:12px}
 
 /* one job */
-.v-job{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:max-content max-content minmax(300px,1.3fr) minmax(260px,1fr);grid-template-areas:"head head head" "kpi kpi kpi" "main main side" "rec docs cmp"}
+.v-job{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:max-content max-content minmax(240px,1.3fr) minmax(190px,1fr);grid-template-areas:"head head head" "kpi kpi kpi" "main main side" "rec docs cmp"}
 .v-job .jhd{grid-area:head;flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px 20px;padding:12px 20px}
 .jhd h1{font-size:20px;font-weight:600;margin:2px 0}
 .jhd .crumb,.jhd .facts{color:var(--mut);font-size:12px}.jhd .crumb a{color:var(--mut);text-underline-offset:3px}.jhd .crumb a:hover{color:var(--ink)}
@@ -249,8 +249,31 @@ tr.hlr{background:var(--track)}
 .strip .ln b{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;background:var(--calm);box-shadow:0 0 0 2px var(--panel)}
 .strip>span:last-child{text-align:right;white-space:nowrap}.strip>span:last-child b{font-weight:500}
 .doc{cursor:default}
-@media (min-width:1181px){.v-job{height:calc(100vh - 44px - 52px - 16px);min-height:760px}}
-@media (min-width:1181px){.v-jobs,.v-est,.v-bill,.v-sys,.v-rep{height:calc(100vh - 44px - 52px - 16px);min-height:640px}}
+/* desktop: the page fills the window, whatever bars sit above it; below the row minimums it scrolls */
+@media (min-width:1181px) and (min-height:700px){
+  body{display:flex;flex-direction:column;height:100vh}
+  .gal,.samplebar{flex:none}
+  .app{flex:1;min-height:0}
+  #main{flex:1;min-height:0;display:flex;flex-direction:column}
+}
+/* short desktop windows (a laptop at 125% scaling is about 1536 by 730): tighter, smaller type */
+@media (min-width:1181px) and (max-height:860px){
+  .bar{height:44px}nav.main a{height:44px}
+  .app{padding:0 12px 12px}
+  .p{padding:12px 16px}
+  .k{padding:10px 16px 9px;gap:4px}.k .v{font-size:24px}
+  .note{gap:10px}.note h1{font-size:17px}.note .txt{font-size:13.5px;line-height:1.5}
+  .look li{padding:5px 0}
+  .jrow{min-height:20px;padding:1px 0}
+  td{padding:6px 10px}th{padding:6px 10px}
+  .fig{margin-top:8px}.sub{margin-top:1px}
+  .jhd h1{font-size:17px}.v-job .jhd{padding:8px 16px}.v-job .k{padding:9px 16px 8px}
+  .sysl li{padding:4px 0}.strip{padding:5px 0}
+  .srow{min-height:19px}
+}
+@media (min-width:1181px) and (max-height:760px){.p{padding:10px 14px}.k .v{font-size:22px}.srow{min-height:17px}.jrow{min-height:18px}.k{padding:8px 14px 8px}}
+/* very short windows: keep the panels whole and let the page scroll */
+@media (min-width:1181px) and (max-height:699px){#main{display:flex;flex-direction:column}.view{flex:none;height:680px}.v-job{height:760px}}
 @media (max-width:1180px){
   .gal{height:auto}
   .v-home{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-template-areas:"note note" "kpi kpi" "jobs jobs" "hist hours" "bids sys"}
