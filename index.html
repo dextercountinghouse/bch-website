@@ -20,14 +20,15 @@
 <meta name="twitter:description" content="Data partner for established businesses, New York. Systems, tools, models and reporting.">
 <meta name="twitter:image" content="https://bleeckercountinghouse.com/share.png">
 <meta name="twitter:image:alt" content="Bleecker Counting House: a network of small squares that meets at one point">
-<meta name="theme-color" content="#000">
+<meta name="theme-color" content="#141517">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "Bleecker Counting House", "url": "https://bleeckercountinghouse.com/", "email": "hello@bleeckercountinghouse.com", "description": "A New York data partner for established businesses. Systems joined, tools built where none exist, models fitted to your own history, reporting kept running.", "image": "https://bleeckercountinghouse.com/share.png", "areaServed": {"@type": "City", "name": "New York"}}</script>
 <link rel="preload" href="assets/fonts/geist-pixel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geist-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=1743bc49">
+<link rel="preload" href="assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css?v=65f7cde6">
 <style>
 .chain{position:relative;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--k)}
 .chain li{position:relative;padding:24px 24px 8px 0;scroll-margin-top:340px}
@@ -63,7 +64,7 @@
 .track{display:grid;grid-template-columns:1fr 1fr 2fr;border-top:1px solid var(--k);position:relative}
 .track li{padding:24px 24px 0 0;position:relative}
 .track li::before{content:"";position:absolute;top:-4px;left:0;width:8px;height:8px;background:var(--k)}
-.track .n{font:400 48px/1.05 var(--pix);display:block;margin-bottom:8px}
+.track .n{font:500 48px/1.05 var(--sans);letter-spacing:-.022em;display:block;margin-bottom:8px}
 .track h3{margin-bottom:12px}
 .track p{font-size:17px;color:var(--ink-soft);max-width:22em}
 .weeks{position:absolute;top:-4px;left:0;right:0;display:flex;gap:0;justify-content:space-between;padding-left:22%;pointer-events:none}
@@ -137,8 +138,8 @@
 .hero{position:relative;display:flex;flex-direction:column;justify-content:space-between;height:calc(100svh - var(--menu-h));min-height:540px;border-bottom:1px solid var(--rule-d)}
 .hero-top{position:relative;z-index:1;width:100%;padding-top:48px;pointer-events:none}
 .hero-top *{pointer-events:auto}
-.hero h1.name{font:400 48px/1.05 var(--pix);margin-bottom:12px;max-width:none}
-.hero .desc{font:400 20px/1.3 var(--mono);color:var(--desc);margin-bottom:0}
+.hero h1.name{font:500 48px/1.05 var(--sans);margin-bottom:12px;max-width:none}
+.hero .desc{font:400 20px/1.3 var(--sans);letter-spacing:-.005em;color:var(--desc);margin-bottom:0}
 .herofig{position:absolute;inset:0;margin:0}
 .herofig .chart{position:absolute;inset:0;z-index:0}
 .herofig .chart canvas{width:100%;height:100%}

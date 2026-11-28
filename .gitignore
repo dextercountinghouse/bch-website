@@ -40,4 +40,5 @@
 /assets/fonts/*
 !/assets/fonts/geist-mono.woff2
 !/assets/fonts/geist-pixel.woff2
+!/assets/fonts/geist.woff2
 !/assets/fonts/newsreader.woff2
