@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .gridbg{background-image:linear-gradient(to right,var(--grid-d) 1px,transparent 1px);background-size:calc((min(100vw,1376px) - 2*var(--pad)) / 24) 100%;background-position:max(var(--pad),calc((100vw - 1280px) / 2)) 0}
 .icon .b{fill:var(--k)}.icon .c{fill:var(--crimson)}
 .dark .icon .b{fill:var(--w)}
-.mk-t{fill:var(--w)}.mk-l{fill:var(--g4)}.mk-r{fill:var(--crimson)}
+.house .h-b{fill:var(--w)}.house .h-c{fill:var(--scarlet)}
 h1,h2{font-family:var(--sans);font-weight:500;letter-spacing:-.022em}
 h3{font-family:var(--pix);font-weight:400;letter-spacing:-.005em}
 h1{font-size:48px;line-height:1.05}
@@ -78,10 +78,10 @@ p{max-width:36em}
 .light .textlink:hover{text-decoration-color:var(--cr)}
 .sitemenu{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--menu-h);background:var(--k);color:var(--w);border-top:1px solid var(--rule-d)}
 .mbar{display:flex;align-items:center;height:100%;gap:24px}
-.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 17px/1 var(--serif);font-variation-settings:'opsz' 20;letter-spacing:.005em}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:500 16px/1 var(--sans);letter-spacing:-.015em}
 .mark svg{width:24px;height:24px;flex:none}
 .sitemenu .mark{min-height:44px;flex:none;white-space:nowrap}
-.sitemenu .mark svg{width:18px;height:18px}
+.sitemenu .mark svg{width:26px;height:23px}
 .sitemenu.hero-on .mark span{opacity:0}
 .mlist{display:flex;align-items:center;gap:32px;margin-left:auto}
 .mlist ul{display:flex;gap:24px}
