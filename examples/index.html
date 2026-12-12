@@ -99,6 +99,7 @@
         <div><dt>Situation</dt><dd>Jobs keep running over the labor hours in the bid. Each project manager has a reason, and nobody can see a pattern.</dd></div>
         <div><dt>The work</dt><dd>We match each estimate to its timesheets by job number. Then we fit actual hours against estimated hours, by type of work.</dd></div>
         <div class="changes"><dt>What it shows</dt><dd>One type of work runs a third over. The next bid for it can start from a range drawn from the firm's own past jobs.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any job whose hours pass the range for its type of work is flagged while there is still time to act.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q1c">
@@ -116,6 +117,7 @@
         <div><dt>Situation</dt><dd>Orders come in through a web store, wholesale and two marketplaces. The accounting system knows how many units there are. Nobody knows where they sit, or for how long.</dd></div>
         <div><dt>The work</dt><dd>We build a scan tool for the warehouse team's phones. Its records join to sales and purchasing by item.</dd></div>
         <div class="changes"><dt>What it shows</dt><dd>Each week, a list of stock that hasn't moved in 180 days, by bin and by supplier, for buying to check before it reorders.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any bin that has just passed 180 days without movement is flagged for buying to check.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q2c">
@@ -133,6 +135,7 @@
         <div><dt>Situation</dt><dd>Fuel cards and payroll sit apart from the delivery schedule. Cost per stop is a guess.</dd></div>
         <div><dt>The work</dt><dd>We build a driver app that logs each stop. Pipelines join it to fuel, hours and orders by route.</dd></div>
         <div class="changes"><dt>What it shows</dt><dd>Cost per stop for every route, each week. Here two routes cost twice the rest, so those are the ones to look at first.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any route whose cost per stop rises above its usual range is flagged.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q3c">
@@ -150,6 +153,7 @@
         <div><dt>Situation</dt><dd>Four kitchens share one menu. One runs four points higher on food cost, and the monthly report can't say why.</dd></div>
         <div><dt>The work</dt><dd>We join point of sale, supplier invoices and weekly counts by item and location. Then we trace the gap back to where it starts.</dd></div>
         <div class="changes"><dt>What it shows</dt><dd>The gap comes from one supplier's price on two items. The answer arrives in writing, with the numbers behind it.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any item whose supplier price has crept up is flagged, with the kitchens that buy it.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q4c">
@@ -167,6 +171,7 @@
         <div><dt>Situation</dt><dd>Staff are paid weekly. Customers pay in 45 days or more. A tight month arrives as a surprise.</dd></div>
         <div><dt>The work</dt><dd>We join invoices and customer payments to the bank by account, then fit payment timing to the firm's own history.</dd></div>
         <div class="changes"><dt>What it shows</dt><dd>A first cash forecast, given as a range and updated each run. The low week shows up six weeks ahead.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any week where the bottom of the forecast range falls below the firm's cash floor is flagged.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q5c">
@@ -184,6 +189,7 @@
         <div><dt>Situation</dt><dd>Work orders and vendor bills sit in separate systems. The budget runs over every year.</dd></div>
         <div><dt>The work</dt><dd>We match work orders to vendor bills by building and unit, then chart cost per unit by month.</dd></div>
         <div class="changes"><dt>What it shows</dt><dd>Two buildings account for most of the overrun. Both trace to repeat calls on the same boilers.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any building whose maintenance cost per unit runs over its budget is flagged, with the work orders behind it.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q6c">
@@ -211,6 +217,6 @@
     <p class="fine">The examples on this site are samples. The businesses and figures are made up.</p>
   </div>
 </footer>
-<script src="../assets/site.js?v=55bf4008" defer></script>
+<script src="../assets/site.js?v=5cd3dc5f" defer></script>
 </body>
 </html>

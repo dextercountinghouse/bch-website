@@ -253,11 +253,11 @@ function calmColor(u){return u<0.3?CALM.sq:mix(CALM.sq,CALM.node,(u-0.3)/0.2);}
 var ord9b=[4,1,5,7,3,0,2,8,6];
 function line2(c,a,b,t,col,lw){if(t<=0)return;c.strokeStyle=col;c.lineWidth=lw||1;c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t);c.stroke();}
 function sq(c,x,y,s,col){c.fillStyle=col;c.fillRect(Math.round(x-s/2),Math.round(y-s/2),s,s);}
-var HL={key:null,any:0,hi:{systems:0,software:0,models:0,reporting:0},fading:false,sw:null,swG:null};
+var HL={key:null,any:0,hi:{systems:0,software:0,models:0,controls:0},fading:false,sw:null,swG:null};
 var HL_DIM=0.35,HL_SQ=PAL.g5,HL_LN=PAL.g4;
 function hla(al,h){return al*(1-(1-HL_DIM)*HL.any*(1-h));}
 function hlEl(al,col,cw,wS,cS,wM,cM,wR){
-  var a=HL.hi.systems*cw*wS,b=HL.hi.models*cw*wM,r=HL.hi.reporting*cw*(wR||0);
+  var a=HL.hi.systems*cw*wS,b=HL.hi.models*cw*wM,r=HL.hi.controls*cw*(wR||0);
   if(a>0)col=mix(col,cS,a);if(b>0)col=mix(col,cM,b);if(r>0)col=mix(col,PAL.w,r);
   return[hla(al,Math.min(1,a+b+r)),col];}
 function hlRoute(c,P,path,hR){if(hR<=0)return;c.globalAlpha=0.55*hR;for(var q=0;q<path.length-1;q++)line2(c,P[path[q]],P[path[q+1]],1,NRAMP[5],1);}
@@ -283,7 +283,7 @@ function hlSoftware(c,F,G){var hW=HL.hi.software;
   c.globalAlpha=1;}
 function netScene(c,G,p,o){
   var k=G.k,sz=G.sz,N=NET.nodes,cam=o.cam||0,A=o.alpha==null?1:o.alpha,PA=o.pathAlpha==null?A:o.pathAlpha,TH=G.thin?THIN[G.thin]:null;
-  var cw=o.cw||0,on=HL.any>0,hR=on?HL.hi.reporting*cw:0,E;
+  var cw=o.cw||0,on=HL.any>0,hR=on?HL.hi.controls*cw:0,E;
   if(hR>0)PA+=(1-PA)*hR;
   function X(wx){return G.ox+(wx-cam)*G.kx;}function Y(wy){return G.oy+wy*k;}
   var P=N.map(function(nd){var m=ease(seg(p,0.48+nd.u*0.14,0.70+nd.u*0.14));return[X(nd.sx+(nd.fx-nd.sx)*m),Y(nd.sy+(nd.fy-nd.sy)*m),m];});
@@ -342,7 +342,7 @@ function drawNetOnce(cv,W,p){
   var F=fullCanvas(cv,W),c=F.c,G={k:F.k,kx:F.kx,ox:F.ox,oy:F.oy,sz:F.sz,thin:F.thin};
   netScene(c,G,p,{pathAlpha:CALM.path,out:true,cw:1});
   hlSoftware(c,F,G);
-  var al=seg(p,0.97,1);ticks(c,F.ox+570*F.kx,F.oy+230*F.k,F.sz,HL.any>0?hla(al,HL.hi.reporting):al,HL.hi.reporting>0?mix(CALM.tick,NEUT.n4,HL.hi.reporting):CALM.tick);
+  var al=seg(p,0.97,1);ticks(c,F.ox+570*F.kx,F.oy+230*F.k,F.sz,HL.any>0?hla(al,HL.hi.controls):al,HL.hi.controls>0?mix(CALM.tick,NEUT.n4,HL.hi.controls):CALM.tick);
 }
 var DRAW={net:{f:drawNetOnce,canvas:true,full:true,dur:3600},warehouse:{f:drawWarehouse,canvas:true,dur:2000},scatter:{f:drawScatter,dur:1800},routes:{f:drawRoutes,dur:1900},trace:{f:drawTrace,dur:2000},band:{f:drawBand,dur:1800},heat:{f:drawHeat,dur:1500}};
 var charts=[],queue=[],running=null,raf=0;
@@ -377,7 +377,7 @@ function hlGet(k){return k==='any'?HL.any:HL.hi[k];}
 function hlPut(k,v){if(k==='any')HL.any=v;else HL.hi[k]=v;}
 function hlSet(key){
   if(HL.key===key)return;var prev=HL.key,now=performance.now(),d=key==null?350:(prev==null?300:250); HL.key=key;
-  ['any','systems','software','models','reporting'].forEach(function(k){var v=k==='any'?(key==null?0:1):(k===key?1:0);
+  ['any','systems','software','models','controls'].forEach(function(k){var v=k==='any'?(key==null?0:1):(k===key?1:0);
     if(reduce.matches){hlPut(k,v);delete HLA.ch[k];}else if(hlGet(k)!==v||HLA.ch[k])HLA.ch[k]={a:hlGet(k),b:v,t0:now,d:d};});
   cancelAnimationFrame(HLA.raf);hlStep(now);}
 function hlStep(now){
