@@ -37,7 +37,7 @@ function ctext(c,s,x,y,col,align){c.font=FS+'px '+MONO;c.fillStyle=col;c.textAli
 var FAN=(function(){
   var r=rng(7),jit=rng(70),act=[],cash=300;
   for(var w=0;w<16;w++){cash+= (r()-.55)*14;var v=cash+(jit()-.5)*10;act.push(v);}
-  var exp=[262,251,244,236,229,226,238,247],spread=[10,18,26,32,38,42,46,50];
+  var exp=[262,251,244,236,229,226,238,247,252,256,259,262,266],spread=[10,18,26,32,38,42,46,50,53,56,58,60,62];
   var hi=exp.map(function(v,n){return v+spread[n];}),lo=exp.map(function(v,n){return v-spread[n];});
   return{act:act,exp:exp,hi:hi,lo:lo};
 })();
@@ -90,10 +90,10 @@ function drawScatter(el,W,p,o){
     if(fp>.95){s+=txt(m.l+8,m.t+26,'Plaster repair, +'+Math.round((sl-1)*100)+'%',{fill:CR});}}
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false">'+s+'</svg>';
 }
-var ROUTES=(function(){var r=rng(5),o=[],cost=[41,88,46,39,44,93,52,47];
+var ROUTES=(function(){var r=rng(5),o=[],cost=[41,88,46,39,44,93,52,47],expd=[44,45,47,41,46,46,50,45];
   for(var n=0;n<8;n++){var ang=(-160+n*40+ (r()-.5)*10)*Math.PI/180,pts=[[0,0]],x=0,y=0,len=0.32+r()*0.12;
     for(var st=0;st<5;st++){var dx=Math.cos(ang)*len/5*(1+r()*.4),dy=Math.sin(ang)*len/5*(1+r()*.4);if(st%2){x+=dx;}else{y+=dy;}pts.push([x,y]);}
-    pts.push([x+Math.cos(ang)*.04,y+Math.sin(ang)*.04]);o.push({id:'R'+(n+1),c:cost[n],pts:pts});}
+    pts.push([x+Math.cos(ang)*.04,y+Math.sin(ang)*.04]);o.push({id:'R'+(n+1),c:cost[n],x:expd[n],pts:pts});}
   return o;})();
 function drawRoutes(el,W,p,o){
   o=o||{};
@@ -113,10 +113,33 @@ function drawRoutes(el,W,p,o){
   s+='<rect x="'+(cx-6)+'" y="'+(cy-6)+'" width="12" height="12" fill="'+PAL.k+'"/><rect x="'+(cx-60)+'" y="'+(cy-8)+'" width="48" height="16" fill="'+PAL.w+'"/>'+txt(cx-14,cy+4,'Depot',{anchor:'end',fill:PAL.k});
   if(bars){var bx=side?mapW+24:0,by=side?28:mapH+24,bw=(side?W-mapW-24:W)-84,bp=ease(seg(p,0.6,1));
     s+=txt(bx,by-12,'Cost per stop',{});
-    ROUTES.forEach(function(r,n){var y=by+n*26+6,hot=r.c>80,w=bw*(r.c/100)*bp;
+    var lgx=bx+30+bw+50;s+='<rect x="'+(lgx-76)+'" y="'+(by-22)+'" width="2" height="12" fill="'+PAL.k+'"/>'+txt(lgx,by-12,'Expected',{anchor:'end'});
+    ROUTES.forEach(function(r,n){var y=by+n*26+6,hot=r.c>80,w=bw*(r.c/100)*bp,xe=bx+30+bw*(r.x/100);
       s+=txt(bx,y+10,r.id,{fill:hot?CR:PAL.g3});
       s+='<rect x="'+(bx+30)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="12" fill="'+(hot?CR:PAL.g4)+'"/>';
-      if(bp>.95)s+=txt(bx+30+w+6,y+10,'$'+r.c,{fill:hot?CR:PAL.g3});});}
+      if(bp>.5)s+='<rect x="'+(xe-1).toFixed(1)+'" y="'+(y-3)+'" width="2" height="18" fill="'+PAL.k+'"/>';
+      if(bp>.95)s+=txt(bx+30+Math.max(w,bw*(r.x/100))+6,y+10,'$'+r.c,{fill:hot?CR:PAL.g3});});}
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false">'+s+'</svg>';
+}
+var MARGIN={ch:['Web store','Wholesale','Market A','Market B'],chS:['Web','Whsl','Mkt A','Mkt B'],
+  rows:[['Tote',38,22,14,-9],['Backpack',41,25,18,12],['Wallet',35,20,11,6],['Scarf',33,19,12,8],['Belt',30,17,9,4],['Cap',27,15,7,3]]};
+function drawMargin(el,W,p,o){
+  o=o||{};
+  var nar=W<440,lab=nar?64:84,top=40,rowH=o.home?Math.max(30,Math.min(44,((o.maxH||300)-top-30)/6)):40,H=Math.round(top+rowH*6+(nar?46:28));
+  var cw=(W-lab)/4,lo=-15,hi=45,pad=6,bw=cw-pad*2;
+  function X(c,v){return lab+c*cw+pad+(v-lo)/(hi-lo)*bw;}
+  var s='',bp=ease(seg(p,0,0.8));
+  MARGIN.ch.forEach(function(name,c){var x0=X(c,0);
+    s+=txt(x0,16,nar?MARGIN.chS[c]:name,{fill:PAL.k});
+    s+='<line x1="'+x0.toFixed(1)+'" x2="'+x0.toFixed(1)+'" y1="'+(top-10)+'" y2="'+(top+rowH*6-6)+'" stroke="'+PAL.g5+'"/>';});
+  MARGIN.rows.forEach(function(r,n){var y=top+n*rowH,cy=y+rowH/2-6;
+    s+=txt(0,cy+10,r[0],{fill:n===0?PAL.k:PAL.g3});
+    if(n)s+='<line x1="0" x2="'+W+'" y1="'+(y-1)+'" y2="'+(y-1)+'" stroke="'+PAL.g6+'"/>';
+    for(var c=0;c<4;c++){var v=r[c+1]*bp,x0=X(c,0),x1=X(c,v),neg=r[c+1]<0;
+      s+='<rect x="'+Math.min(x0,x1).toFixed(1)+'" y="'+cy+'" width="'+Math.abs(x1-x0).toFixed(1)+'" height="12" fill="'+(neg?CR:PAL.g4)+'"/>';
+      if(bp>.95&&(neg||!nar))s+=txt(neg?Math.min(x0,x1)-4:x1+4,cy+10,(neg?'\u2212'+(-r[c+1]):r[c+1])+'%',{fill:neg?CR:PAL.g3,anchor:neg?'end':'start'});}
+  });
+  if(nar)s+=txt(0,H-22,'Margin after fees, returns,',{})+txt(0,H-4,'ads and landed cost',{});else s+=txt(0,H-4,'Margin after fees, returns, ads and landed cost',{});
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false">'+s+'</svg>';
 }
 function drawTrace(el,W,p){
@@ -144,13 +167,13 @@ function drawTrace(el,W,p){
 }
 function drawBand(el,W,p){
   var H=Math.round(clamp(W*0.6,250,360)),m={l:52,r:W<460?76:92,t:18,b:36},iw=W-m.l-m.r,ih=H-m.t-m.b,lo=100,hi=360;
-  function X(w){return m.l+w/23*iw;}function Y(v){return m.t+ih-(v-lo)/(hi-lo)*ih;}
+  function X(w){return m.l+w/28*iw;}function Y(v){return m.t+ih-(v-lo)/(hi-lo)*ih;}
   var s='';
   [200,300].forEach(function(v){s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+PAL.g6+'"/>';});
   [100,200,300].forEach(function(v){s+=txt(m.l-8,Y(v)+4,'$'+v+'k',{anchor:'end'});});
   s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(lo)+'" y2="'+Y(lo)+'" stroke="'+PAL.k+'"/>';
   s+='<line x1="'+X(15)+'" x2="'+X(15)+'" y1="'+m.t+'" y2="'+Y(lo)+'" stroke="'+PAL.k+'" stroke-dasharray="2 3"/>'+txt(X(15),H-12,'Now',{anchor:'middle',fill:PAL.k});
-  s+=txt(X(0),H-12,'16 wk ago',{})+txt(X(23),H-12,'+8 wk',{anchor:'end'});
+  s+=txt(X(0),H-12,'16 wk ago',{})+txt(X(28),H-12,'+13 wk',{anchor:'end'});
   s+='<line x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(200)+'" y2="'+Y(200)+'" stroke="'+CR+'" stroke-dasharray="4 3"/>'+txt(m.l+6,Y(200)-8,'Cash floor',{fill:CR});
   var ap=ease(seg(p,0,0.5)),n=Math.max(1,Math.round(16*ap)),d='';
   for(var w=0;w<n;w++)d+=(w?'L':'M')+X(w).toFixed(1)+' '+Y(FAN.act[w]).toFixed(1)+' ';
@@ -158,14 +181,14 @@ function drawBand(el,W,p){
   var bp=ease(seg(p,0.5,1));
   if(bp>0){var last=FAN.act[15],top='',bot='',mid='';
     var hiS=[last].concat(FAN.hi),loS=[last].concat(FAN.lo),exS=[last].concat(FAN.exp);
-    var N=Math.max(1,Math.round(8*bp));
+    var N=Math.max(1,Math.round(13*bp));
     for(var q=0;q<=N;q++){top+=(q?'L':'M')+X(15+q).toFixed(1)+' '+Y(hiS[q]).toFixed(1)+' ';mid+=(q?'L':'M')+X(15+q).toFixed(1)+' '+Y(exS[q]).toFixed(1)+' ';}
     for(var q2=N;q2>=0;q2--)bot+='L'+X(15+q2).toFixed(1)+' '+Y(loS[q2]).toFixed(1)+' ';
     s+='<path d="'+top+bot+'Z" fill="'+PAL.g6+'" stroke="'+PAL.g5+'" stroke-width="1"/>';
     s+='<path d="'+mid+'" fill="none" stroke="'+PAL.g1+'" stroke-width="1.5"/>';
-    if(N>=8){var li=FAN.lo.indexOf(Math.min.apply(null,FAN.lo)),lx=X(16+li),ly=Y(FAN.lo[li]);
+    if(N>=13){var li=FAN.lo.indexOf(Math.min.apply(null,FAN.lo)),lx=X(16+li),ly=Y(FAN.lo[li]);
       s+='<rect x="'+(lx-5)+'" y="'+(ly-5)+'" width="10" height="10" fill="'+CR+'"/>'+txt(lx,ly+22,'Week '+(li+1)+', $'+Math.round(FAN.lo[li])+'k',{fill:CR,anchor:'middle',halo:1});
-      s+=txt(X(23)+6,Y(FAN.hi[7])+4,'High',{})+txt(X(23)+6,Y(FAN.exp[7])+4,'Expected',{})+txt(X(23)+6,Y(FAN.lo[7])+4,'Low',{});}
+      s+=txt(X(28)+6,Y(FAN.hi[12])+4,'High',{})+txt(X(28)+6,Y(FAN.exp[12])+4,'Expected',{})+txt(X(28)+6,Y(FAN.lo[12])+4,'Low',{});}
   }
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false">'+s+'</svg>';
 }
@@ -344,7 +367,7 @@ function drawNetOnce(cv,W,p){
   hlSoftware(c,F,G);
   var al=seg(p,0.97,1);ticks(c,F.ox+570*F.kx,F.oy+230*F.k,F.sz,HL.any>0?hla(al,HL.hi.controls):al,HL.hi.controls>0?mix(CALM.tick,NEUT.n4,HL.hi.controls):CALM.tick);
 }
-var DRAW={net:{f:drawNetOnce,canvas:true,full:true,dur:3600},warehouse:{f:drawWarehouse,canvas:true,dur:2000},scatter:{f:drawScatter,dur:1800},routes:{f:drawRoutes,dur:1900},trace:{f:drawTrace,dur:2000},band:{f:drawBand,dur:1800},heat:{f:drawHeat,dur:1500}};
+var DRAW={net:{f:drawNetOnce,canvas:true,full:true,dur:3600},warehouse:{f:drawWarehouse,canvas:true,dur:2000},margin:{f:drawMargin,dur:1600},scatter:{f:drawScatter,dur:1800},routes:{f:drawRoutes,dur:1900},trace:{f:drawTrace,dur:2000},band:{f:drawBand,dur:1800},heat:{f:drawHeat,dur:1500}};
 var charts=[],queue=[],running=null,raf=0;
 function Chart(fig){
   this.fig=fig;this.box=fig.querySelector('.chart');this.type=this.box.getAttribute('data-chart');this.d=DRAW[this.type];
