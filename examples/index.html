@@ -76,15 +76,15 @@
     <div class="open-text">
       <p class="label">Examples</p>
       <h1 id="h1">Example questions</h1>
-      <p class="lede">Six questions from different kinds of business, and how we would answer each. The businesses and figures are made up.</p>
+      <p class="lede">Six questions from different kinds of business, and how we would answer each. Each one starts the same way: records from separate systems matched to the same job, product or account. That join is what makes the answer, and the model after it, possible. The businesses and figures are made up.</p>
     </div>
     <nav class="index" aria-label="Example questions">
       <ol>
         <li><a href="#q1"><span class="n">Q1</span><span class="q">Why do our bids run short?</span><span class="s">Specialty contractor</span></a></li>
-        <li><a href="#q2"><span class="n">Q2</span><span class="q">What stock is sitting idle?</span><span class="s">Consumer brand</span></a></li>
+        <li><a href="#q2"><span class="n">Q2</span><span class="q">Which products actually make money?</span><span class="s">Consumer brand</span></a></li>
         <li><a href="#q3"><span class="n">Q3</span><span class="q">Which routes cost too much?</span><span class="s">Distributor with a fleet</span></a></li>
         <li><a href="#q4"><span class="n">Q4</span><span class="q">Why is one kitchen's food cost higher?</span><span class="s">Restaurant group</span></a></li>
-        <li><a href="#q5"><span class="n">Q5</span><span class="q">Where will cash be in eight weeks?</span><span class="s">Staffing agency</span></a></li>
+        <li><a href="#q5"><span class="n">Q5</span><span class="q">Where will cash be in 13 weeks?</span><span class="s">Staffing agency</span></a></li>
         <li><a href="#q6"><span class="n">Q6</span><span class="q">Which buildings eat the maintenance budget?</span><span class="s">Property manager</span></a></li>
       </ol>
     </nav>
@@ -112,17 +112,17 @@
   <div class="wrap ex-grid">
     <div class="ex-text">
       <p class="meta"><span class="n">Q2</span><span class="tag">Example</span>Consumer brand</p>
-      <h2 id="q2h">What stock is sitting idle?</h2>
+      <h2 id="q2h">Which products actually make money?</h2>
       <dl class="swc">
-        <div><dt>Situation</dt><dd>Orders come in through a web store, wholesale and two marketplaces. The accounting system knows how many units there are. Nobody knows where they sit, or for how long.</dd></div>
-        <div><dt>The work</dt><dd>We build a scan tool for the warehouse team's phones. Its records join to sales and purchasing by item.</dd></div>
-        <div class="changes"><dt>What it shows</dt><dd>Each week, a list of stock that hasn't moved in 180 days, by bin and by supplier, for buying to check before it reorders.</dd></div>
-        <div><dt>From then on</dt><dd>On each run, any bin that has just passed 180 days without movement is flagged for buying to check.</dd></div>
+        <div><dt>Situation</dt><dd>Orders come in through a web store, wholesale and two marketplaces. Each channel has its own item codes, fees and returns. The accounting system shows one margin for the whole business.</dd></div>
+        <div><dt>The work</dt><dd>We match every channel's item codes to one product list, then join sales, fees, returns, ad spend and landed cost by product. Then we fit return rates by product and channel from the brand's own history.</dd></div>
+        <div class="changes"><dt>What it shows</dt><dd>Margin after every cost, for each product in each channel. Here a best seller loses money on one marketplace once its returns are counted.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any product whose margin in a channel falls below its usual range is flagged, with the costs behind it.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q2c">
-      <figcaption class="fig-head"><span class="tag">Sample</span><span class="fig-cap" id="q2c">Days since last movement, one column per bin</span><button class="replay" type="button" aria-label="Replay chart: days since stock last moved">Replay</button></figcaption>
-      <div class="chart" data-chart="warehouse"><canvas role="img" aria-label="Example chart. A sample warehouse floor drawn as columns, one per bin, 72 bins in all. Height is days since the stock last moved, and darker means older. Six bins past 180 days, outlined in crimson, are grouped in the back aisles, at 220 to 297 days; the rest moved within 21 to 138 days."></canvas></div>
+      <figcaption class="fig-head"><span class="tag">Sample</span><span class="fig-cap" id="q2c">Margin after all costs, by product and channel</span><button class="replay" type="button" aria-label="Replay chart: margin by product and channel">Replay</button></figcaption>
+      <div class="chart" data-chart="margin" role="img" aria-label="Example chart. Margin after fees, returns, ad spend and landed cost for six products in four channels: web store, wholesale and two marketplaces. Most cells run between 3 and 41 percent. One cell, in crimson, is negative: the best seller, the tote, loses 9 percent on marketplace B once its returns are counted."></div>
     </figure>
   </div>
 </article>
@@ -132,15 +132,15 @@
       <p class="meta"><span class="n">Q3</span><span class="tag">Example</span>Distributor with a fleet</p>
       <h2 id="q3h">Which routes cost too much?</h2>
       <dl class="swc">
-        <div><dt>Situation</dt><dd>Fuel cards and payroll sit apart from the delivery schedule. Cost per stop is a guess.</dd></div>
-        <div><dt>The work</dt><dd>We build a driver app that logs each stop. Pipelines join it to fuel, hours and orders by route.</dd></div>
-        <div class="changes"><dt>What it shows</dt><dd>Cost per stop for every route, each week. Here two routes cost twice the rest, so those are the ones to look at first.</dd></div>
-        <div><dt>From then on</dt><dd>On each run, any route whose cost per stop rises above its usual range is flagged.</dd></div>
+        <div><dt>Situation</dt><dd>Fuel cards, driver hours, the trucks' GPS and the order system each hold part of a delivery. Cost per stop is a guess.</dd></div>
+        <div><dt>The work</dt><dd>We match fuel, hours and GPS trips to each route and its orders, by truck and date. Then we fit cost per stop against distance, stops and load.</dd></div>
+        <div class="changes"><dt>What it shows</dt><dd>Cost per stop for every route, against what the model expects for its distance and load. Here two routes cost twice what they should, so those are the ones to look at first.</dd></div>
+        <div><dt>From then on</dt><dd>On each run, any route whose cost per stop rises above the model's range is flagged.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q3c">
-      <figcaption class="fig-head"><span class="tag">Sample</span><span class="fig-cap" id="q3c">Cost per stop, by route</span><button class="replay" type="button" aria-label="Replay chart: cost per stop by route">Replay</button></figcaption>
-      <div class="chart" data-chart="routes" role="img" aria-label="Example chart. A depot with eight delivery routes, and cost per stop for each. Two routes, in crimson, cost about twice as much per stop as the others: R2 $88 and R6 $93, against $39 to $52 for the other six."></div>
+      <figcaption class="fig-head"><span class="tag">Sample</span><span class="fig-cap" id="q3c">Cost per stop, estimates vs actuals, by route</span><button class="replay" type="button" aria-label="Replay chart: cost per stop, estimates vs actuals, by route">Replay</button></figcaption>
+      <div class="chart" data-chart="routes" role="img" aria-label="Example chart. A depot with eight delivery routes, with actual cost per stop for each and a tick for what the model expects. Six routes land close to their expected cost. Two routes, in crimson, cost about twice what the model expects: R2 $88 against $45 expected, and R6 $93 against $46."></div>
     </figure>
   </div>
 </article>
@@ -166,17 +166,17 @@
   <div class="wrap ex-grid">
     <div class="ex-text">
       <p class="meta"><span class="n">Q5</span><span class="tag">Example</span>Staffing agency</p>
-      <h2 id="q5h">Where will cash be in eight weeks?</h2>
+      <h2 id="q5h">Where will cash be in 13 weeks?</h2>
       <dl class="swc">
         <div><dt>Situation</dt><dd>Staff are paid weekly. Customers pay in 45 days or more. A tight month arrives as a surprise.</dd></div>
-        <div><dt>The work</dt><dd>We join invoices and customer payments to the bank by account, then fit payment timing to the firm's own history.</dd></div>
+        <div><dt>The work</dt><dd>We join invoices and customer payment profiles to bank records, then model payment timing per customer, per invoice.</dd></div>
         <div class="changes"><dt>What it shows</dt><dd>A first cash forecast, given as a range and updated each run. The low week shows up six weeks ahead.</dd></div>
         <div><dt>From then on</dt><dd>On each run, any week where the bottom of the forecast range falls below the firm's cash floor is flagged.</dd></div>
       </dl>
     </div>
     <figure class="fig" data-anim aria-labelledby="q5c">
-      <figcaption class="fig-head"><span class="tag">Sample</span><span class="fig-cap" id="q5c">Cash by week, actual, then forecast range</span><button class="replay" type="button" aria-label="Replay chart: cash by week">Replay</button></figcaption>
-      <div class="chart" data-chart="band" role="img" aria-label="Example chart. Sixteen weeks of actual cash, then an eight week forecast range that widens with time. The cash floor, marked in crimson, is $200k. From week five the bottom of the range runs below the cash floor, lowest in week six at $184k."></div>
+      <figcaption class="fig-head"><span class="tag">Sample</span><span class="fig-cap" id="q5c">Actual cash by week and a probabilistic forecast</span><button class="replay" type="button" aria-label="Replay chart: cash by week">Replay</button></figcaption>
+      <div class="chart" data-chart="band" role="img" aria-label="Example chart. Sixteen weeks of actual cash, then a 13 week probabilistic forecast whose range widens with time. The cash floor, marked in crimson, is $200k. From week five the bottom of the range runs below the cash floor, lowest in week six at $184k, and back at the floor by week ten."></div>
     </figure>
   </div>
 </article>
@@ -188,7 +188,7 @@
       <dl class="swc">
         <div><dt>Situation</dt><dd>Work orders and vendor bills sit in separate systems. The budget runs over every year.</dd></div>
         <div><dt>The work</dt><dd>We match work orders to vendor bills by building and unit, then chart cost per unit by month.</dd></div>
-        <div class="changes"><dt>What it shows</dt><dd>Two buildings account for most of the overrun. Both trace to repeat calls on the same boilers.</dd></div>
+        <div class="changes"><dt>What it shows</dt><dd>Two buildings account for most of the overrun. Both trace back to repeat work on their boilers.</dd></div>
         <div><dt>From then on</dt><dd>On each run, any building whose maintenance cost per unit runs over its budget is flagged, with the work orders behind it.</dd></div>
       </dl>
     </div>
@@ -202,7 +202,7 @@
   <div class="wrap">
     <p class="label">Contact</p>
     <h2 id="h-yours">What's yours?</h2>
-    <p>Send us the question, and the systems you run on. We reply within two working days.</p>
+    <p>Send us the question, and the systems you run on. We'll get back within two days.</p>
     <div class="mail-row">
       <a class="mail" href="mailto:hello@bleeckercountinghouse.com?subject=A%20question%20for%20Bleecker%20Counting%20House&amp;body=We%20run%20on%3A%0A%0AWhat%20we%20can%27t%20see%20today%3A%0A">hello@bleeckercountinghouse.com</a>
       <button class="btn btn-line copy" type="button" data-copy="hello@bleeckercountinghouse.com">Copy address</button>
@@ -214,9 +214,8 @@
 <footer class="foot dark gridbg">
   <div class="wrap foot-row">
     <p class="foot-id">Bleecker Counting House, New York <a href="mailto:hello@bleeckercountinghouse.com?subject=A%20question%20for%20Bleecker%20Counting%20House&amp;body=We%20run%20on%3A%0A%0AWhat%20we%20can%27t%20see%20today%3A%0A">hello@bleeckercountinghouse.com</a></p>
-    <p class="fine">The examples on this site are samples. The businesses and figures are made up.</p>
   </div>
 </footer>
-<script src="../assets/site.js?v=5cd3dc5f" defer></script>
+<script src="../assets/site.js?v=2645eb80" defer></script>
 </body>
 </html>
