@@ -2,6 +2,7 @@
 # To publish a new file, add a line for it on purpose.
 /*
 !/.gitignore
+!/.nojekyll
 !/404.html
 !/CNAME
 !/apple-touch-icon.png
@@ -11,12 +12,17 @@
 !/share.png
 !/sitemap.xml
 
+!/.well-known/
+/.well-known/*
+!/.well-known/security.txt
+
 !/about/
 /about/*
 !/about/index.html
 
 !/assets/
 /assets/*
+!/assets/email-mark.png
 !/assets/site.css
 !/assets/site.js
 !/assets/fonts/
