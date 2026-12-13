@@ -120,7 +120,8 @@ body{display:flex;flex-direction:column;height:100vh}
 .trail button.cur{color:var(--ink)}
 .trail .sep{color:var(--g3);padding:0 2px}
 .trail .hint{margin-left:auto;color:var(--g3);padding-left:12px}
-.trail .x{margin-left:8px;padding:6px}
+.trail .x{margin-left:8px;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--g2);color:var(--g5)}
+.trail .x:hover{color:var(--ink);background:var(--g1);border-color:var(--g3)}
 .cols{flex:1;display:flex;min-height:0}
 .spine{width:var(--sp);flex:none;border-right:1px solid var(--g2);display:flex;flex-direction:column;align-items:center;padding-top:12px;gap:10px;color:var(--g4)}
 .spine:hover{background:var(--g1);color:var(--ink)}
@@ -134,8 +135,8 @@ body{display:flex;flex-direction:column;height:100vh}
 .ph .code{font:11px "Geist Mono",monospace;color:var(--g4);letter-spacing:.04em}
 .ph h3{font-size:17px;font-weight:500;letter-spacing:-.01em;line-height:1.2;grid-column:2}
 .ph .sub{grid-column:2;color:var(--g4);font-size:12px}
-.ph .close{grid-row:1/3;grid-column:3;padding:4px;color:var(--g4)}
-.ph .close:hover{color:var(--ink);background:var(--g1)}
+.ph .close{grid-row:1/3;grid-column:3;display:flex;align-items:center;justify-content:center;width:30px;height:30px;margin:-4px -6px 0 0;border:1px solid var(--g2);color:var(--g5)}
+.ph .close:hover,.ph .close:focus-visible{color:var(--ink);background:var(--g1);border-color:var(--g3)}
 .pb{flex:1;overflow:auto;min-height:0}
 .fields{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--g2)}
 .f{padding:9px 16px;border-bottom:1px solid var(--g2);min-width:0}
@@ -147,6 +148,12 @@ body{display:flex;flex-direction:column;height:100vh}
 .f .why{color:var(--g4);font-size:11.5px;margin-top:1px}
 .f.wide{grid-column:1/3;border-right:0}
 .fig{padding:12px 16px;border-bottom:1px solid var(--g2)}
+.calc .cr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--g2)}
+.calc .cr:last-of-type{border-bottom:0}
+.calc .cr span small{display:block;color:var(--g4);font-size:11.5px}
+.calc .cr .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc .cr.tot{border-top:1px solid var(--ink);font-weight:500}
+.calc .cn{color:var(--g4);font-size:11.5px;line-height:1.45;margin-top:6px}
 .bar{position:relative;height:10px;background:var(--g1);margin-top:6px}
 .bar i{position:absolute;top:0;bottom:0;left:0;background:var(--g3)}
 .bar b{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
@@ -631,14 +638,17 @@ const customers=CUSTP.map((p,i)=>{const s=pick(CUSTS);return{id:"CU-"+String(101
 const STREETS=["Ostrow Ave","Pellam St","Kesterby Pl","Linnet St","Varrow Ln","Harlan Ter","Quarry Rd","Wicken St","Tolland Ave","Fennimore St","Ashlow Rd","Brisk Ct"];
 const JTYPES=[["Roof replacement",.40],["Facade repair",.44],["Kitchen and bath",.42],["Interior fit-out",.43],["Window replacement",.38],["Basement waterproofing",.41],["Masonry repointing",.45]];
 const SUPP=["Ternholt Lumber","Varrick Supply","Ombra Tile","Castine Roofing Supply","Pellow Glass","Drumlin Fasteners","Greywater Masonry","Halse Electric Supply"];
-const COST=46; // burdened labor cost per hour used for margin
+const BURDEN=1.3; // the client's own burden rate (payroll taxes, insurance, benefits), flat or per role as they use it; Ashcourt uses one flat 1.3
+const EST_RATE=Math.round(crew.reduce((a,c)=>a+c.rate,0)/crew.length*BURDEN); // average burdened cost an hour, used in the estimate
+const HOURS_BASIS=46; // the hours each job needs stay as first drawn; contracts are priced up to the burdened rate so the labor share holds
 const jobs=[],invoices=[],bills=[],pos=[],hours=[];
 let invN=5480,billN=7300,poN=1180,hrN=1;
 for(let i=0;i<42;i++){
   const id="JB-"+(2380+i);const cu=pick(customers);const [jt,lab]=pick(JTYPES);
   const start=-rint(10,210);const dur=rint(40,170);const finish=start+dur;
-  const contract=Math.round(rf(24000,380000)/100)*100;
-  const estH=Math.round(contract*lab/COST); // estimated hours
+  const drawn=rf(24000,380000);
+  const estH=Math.round(Math.round(drawn/100)*100*lab/HOURS_BASIS); // estimated hours
+  const contract=Math.round(drawn*EST_RATE/HOURS_BASIS/100)*100;
   const matEst=contract*.34;
   const done=finish<=-1;const prog=done?1:Math.min(.97,Math.max(.08,(-start)/dur));
   const hf=rf(.9,1.05), mf=rf(.97,1.02);
@@ -720,7 +730,7 @@ const others=overPO.bills.filter(b=>b!==ob).reduce((a,b)=>a+b.amt,0);ob.amt=Math
 /* derived */
 for(const j of jobs){
   j.earned=j.contract*j.prog;
-  j.labor=j.hrs.reduce((a,e)=>a+e.h*COST,0);
+  j.labor=j.hrs.reduce((a,e)=>a+e.h*e.rate*BURDEN,0);
   j.mat=j.bills.reduce((a,b)=>a+b.amt,0);
   j.margin=(j.earned-j.labor-j.mat)/j.earned;
   j.billed=j.inv.reduce((a,v)=>a+v.amt,0);
@@ -800,7 +810,7 @@ const openInv=invoices.filter(v=>v.open).sort((a,b)=>a.iss-b.iss);
 const signed=jobs.filter(j=>j.billed<j.contract-5);
 const remInv=j=>j.nInv-j.inv.length;
 const recentH=hours.filter(e=>e.wk>-28);
-const PAYROLL=sum(recentH,e=>e.h)/4*COST;
+const PAYROLL=sum(recentH,e=>e.h*e.rate*BURDEN)/4;
 const openBills=bills.filter(b=>b.date>-60); // supplier terms run 40 to 60 days
 const RECUR=[["Office salaries",19000,15],["Office salaries",19000,28],["Rent and yard",12400,1],["Truck and equipment loans",7200,1],["Insurance",5600,15],["Software, phones, utilities",2300,20],["Estimated tax, Q4",160000,15,0]];
 const SRCK=["inv","signed","prop","appt"];
@@ -876,11 +886,11 @@ const LAYERS=[
   node({id:"r_CR",g:"CR",name:"Crew",rt:"CR",count:crew.length,feeds:["m_margin"]}),
   node({id:"r_TG",g:"TG",name:"Targets",rt:"TG",count:targets.length,feeds:["c_margin","c_hours","c_dti","c_unpaid","c_po"]})]},
  {k:"mea",name:"Measures",nodes:[
-  node({id:"m_margin",g:"ME",name:"Job margin",val:pct(pMargin),def:"(Earned - labor - materials) / earned, per job",feeds:["mo_mac","c_margin"]}),
+  node({id:"m_margin",g:"ME",name:"Job margin",val:pct(pMargin),def:"(Earned - labor - materials) / earned, per job. Earned = contract \u00d7 percent complete; labor = hours \u00d7 each person's pay rate \u00d7 "+BURDEN+"; materials = supplier bills",feeds:["mo_mac","c_margin"]}),
   node({id:"m_hours",g:"ME",name:"Labor hours",val:sgn(pHours),def:"Hours logged / hours estimated to date",feeds:["mo_mac","c_hours"]}),
   node({id:"m_dti",g:"ME",name:"Days to invoice",val:pDti.toFixed(1),def:"Days from milestone to invoice, last 60 days",feeds:["mo_cash","c_dti"]}),
   node({id:"m_unpaid",g:"ME",name:"Days unpaid",val:kmoney(openAR),def:"Open invoices by age",feeds:["mo_cash","c_unpaid"]}),
-  node({id:"m_po",g:"ME",name:"Bills vs PO",val:pos.length+"",def:"Billed / purchase order amount",feeds:["c_po"]})]},
+  node({id:"m_po",g:"ME",name:"Bills vs PO",val:pos.length+"",def:"Supplier bills on a PO / the PO amount",feeds:["c_po"]})]},
  {k:"mod",name:"Models",nodes:[
   node({id:"mo_cash",g:"MO",name:"Cash forecast",val:km(SIM.p50[H]),feeds:[]}),
   node({id:"mo_mac",g:"MO",name:"Finish margin",val:act.length+" jobs",feeds:["c_margin"]})]},
@@ -917,10 +927,10 @@ function row(t,id,text,sub,fig,flag,extra){
   return `<button class="row" data-t="${t}" data-id="${id}"${extra||""}>${glyph(t)}<span class="id">${id}</span><span class="tx">${esc(text)}${sub?`<small>${esc(sub)}</small>`:""}</span><span class="fg num">${fig||""}${SQ(flag)}</span><span class="ch">&gt;</span></button>`;
 }
 const rJB=j=>row("JB",j.id,j.type,j.cu.name,pct(j.margin,0),jobFlag(j)?"v":"");
-const rCU=c=>row("CU",c.id,c.name,"",c.open?kmoney(c.open)+" open":"",c.inv.some(v=>F.unpaid.includes(v))?"v":"");
+const rCU=c=>row("CU",c.id,c.name,"",c.open?money(c.open)+" open":"",c.inv.some(v=>F.unpaid.includes(v))?"v":"");
 const rIN=v=>row("IN",v.id,money(v.amt),v.open?v.daysOut+(v.daysOut===1?" day":" days")+" unpaid":"paid "+fd(v.paid),fd(v.iss),F.unpaid.includes(v)?"v":"");
-const rBL=b=>row("BL",b.id,b.sup,"",kmoney(b.amt),F.po.includes(b.po)&&b===b.po.bills[b.po.bills.length-1]?"v":"");
-const rPO=p=>row("PO",p.id,p.sup,"",kmoney(p.amt),F.po.includes(p)?"v":"");
+const rBL=b=>row("BL",b.id,b.sup,"",money(b.amt),F.po.includes(b.po)&&b===b.po.bills[b.po.bills.length-1]?"v":"");
+const rPO=p=>row("PO",p.id,p.sup,"",money(p.amt),F.po.includes(p)?"v":"");
 const rHR=e=>row("HR",e.id,e.crew.name,"wk of "+fd(e.wk-6),e.h.toFixed(1)+" h","");
 const rCR=c=>row("CR",c.id,c.name,c.role,"$"+c.rate+"/h","");
 const rTG=g=>row("TG",g.id,g.name,"",g.val,"");
@@ -933,6 +943,7 @@ function nodeFig(n){
 function nodeFlag(n){if(n.flags)return n.flags().length?"v":"b";return ""}
 
 /* ================= panel content ================= */
+const poUse=p=>p.billed>p.amt?pct(p.billed/p.amt-1,0)+" over the PO":pct(p.billed/p.amt,0)+" used \u00b7 "+money(p.amt-p.billed)+" left";
 function fld(l,v,opt){opt=opt||{};return `<div class="f${opt.wide?" wide":""}"><div class="lbl">${l}</div><div class="val${opt.sm?" sm":""}">${v}${SQ(opt.sq)}</div>${opt.why?`<div class="why">${opt.why}</div>`:""}</div>`}
 let grpN=0;
 function grp(label,items,fn,limit){
@@ -953,12 +964,20 @@ function build(t,id){
   const x=BY[t][id];const P={g:t,code:id,title:"",sub:"",f:"",fig:"",links:"",src:""};
   if(t==="JB"){const j=x;
     P.title=j.type+", "+j.site;P.sub=j.cu.name+" · "+j.status;
-    P.f=fld("Contract",money(j.contract))+fld("Billed",money(j.billed),{why:pct(j.billed/j.contract,0)+" of contract"})
+    P.f=fld("Contract",money(j.contract))+fld("Invoiced to client",money(j.billed),{why:pct(j.billed/j.contract,0)+" of contract"})
       +fld("Margin",pct(j.margin),{sq:marginSq(j),why:"target "+pct(T.margin,0)})+fld("Hours",j.actH.toLocaleString("en-US"),{sq:hourSq(j),why:sgn(j.hVar)+" vs "+Math.round(j.estH*j.prog).toLocaleString("en-US")+" estimated to date"})
       +fld("Dates",fd(j.start)+" to "+fd(j.finish),{sm:1})+fld("Lead",esc(j.lead.name),{sm:1});
-    P.fig=bar("Hours logged against estimate",j.actH,Math.max(j.actH,j.estH)*1.05,j.estH*j.prog,"0","line = estimate to date");
-    P.links=grp("Customer",[j.cu],rCU)+grp("Invoices",j.inv.slice().reverse(),rIN)+grp("Bills",j.bills,rBL,4)+grp("Purchase orders",j.pos,rPO,4)+grp("Timesheet hours",j.hrs.slice().reverse(),rHR,5)+grp("Crew",j.crew,rCR,4);
-    P.src=`<b>From</b> Job management (job, estimate) and CRM (customer) · ${RUN}<br><b>Checked against</b> the accounting system's totals for billed and bills`;
+    const poAmt=sum(j.pos,p=>p.amt),poLeft=Math.max(0,poAmt-j.mat);
+    const cr=(a,b,v,cls)=>`<div class="cr${cls?" "+cls:""}"><span>${a}${b?`<small>${b}</small>`:""}</span><span class="num">${v}</span></div>`;
+    P.fig=`<div class="fig calc"><div class="lbl">Margin to date</div>`
+      +cr("Earned to date","contract \u00d7 "+pct(j.prog,0)+" complete",money(j.earned))
+      +cr("Labor",j.actH.toLocaleString("en-US")+" h at each person's pay rate \u00d7 "+BURDEN+", Ashcourt's burden rate","-"+money(j.labor))
+      +cr("Materials",j.bills.length+" supplier bill"+(j.bills.length===1?"":"s"),"-"+money(j.mat))
+      +cr("Margin",pct(j.margin)+" of earned",money(Math.round(j.earned)-Math.round(j.labor)-Math.round(j.mat)),"tot")
+      +`<div class="cn">Measured on work done, not on invoices: ${money(j.billed)} invoiced so far. Purchase orders commit ${money(poAmt)} for materials; ${money(j.mat)} billed, ${money(poLeft)} left.</div></div>`
+      +bar("Hours logged against estimate",j.actH,Math.max(j.actH,j.estH)*1.05,j.estH*j.prog,"0","line = estimate to date");
+    P.links=grp("Customer",[j.cu],rCU)+grp("Invoices",j.inv.slice().reverse(),rIN)+grp("Bills (charged)",j.bills,rBL,4)+grp("Purchase orders (committed)",j.pos,rPO,4)+grp("Timesheet hours",j.hrs.slice().reverse(),rHR,5)+grp("Crew",j.crew,rCR,4);
+    P.src=`<b>From</b> Job management (job, estimate), CRM (customer), timesheets and pay rates · ${RUN}<br><b>Checked against</b> the accounting system's totals for invoices and bills`;
   }else if(t==="CU"){const c=x;
     P.title=c.name;P.sub=c.kind+" · contact "+c.contact;
     P.f=fld("Jobs",c.jobs.length)+fld("Contract total",kmoney(sum(c.jobs,j=>j.contract)))+fld("Open balance",money(c.open),{sq:c.inv.some(v=>F.unpaid.includes(v))?"v":""})+fld("Avg days to pay",c.dtp?c.dtp.toFixed(0):"-");
@@ -973,17 +992,17 @@ function build(t,id){
     P.src=`<b>From</b> Accounting, invoices table · ${RUN}<br><b>Checked against</b> the accounting system's totals`;
   }else if(t==="BL"){const b=x;const over=b.po.billed/b.po.amt-1;
     P.title=money(b.amt);P.sub=b.sup+" · "+fd(b.date);
-    P.f=fld("PO amount",money(b.po.amt))+fld("Billed on PO",money(b.po.billed),{sq:F.po.includes(b.po)?"v":"",why:sgn(over)+" vs PO, target within 5%"})+fld("Job",b.job.id,{sm:1})+fld("Supplier",esc(b.sup),{sm:1});
+    P.f=fld("PO amount",money(b.po.amt))+fld("Bills on this PO",money(b.po.billed),{sq:F.po.includes(b.po)?"v":"",why:poUse(b.po)+", target within 5%"})+fld("Job",b.job.id,{sm:1})+fld("Supplier",esc(b.sup),{sm:1});
     P.links=grp("Purchase order",[b.po],rPO)+grp("Job",[b.job],rJB)+grp("Other bills on this PO",b.po.bills.filter(o=>o!==b),rBL);
     P.src=`<b>From</b> Accounting, bills table, matched to PO by number · ${RUN}<br><b>Checked against</b> the accounting system's totals`;
   }else if(t==="PO"){const p=x;
     P.title=money(p.amt)+" purchase order";P.sub=p.sup+" · raised "+fd(p.date);
-    P.f=fld("PO amount",money(p.amt))+fld("Billed",money(p.billed),{sq:F.po.includes(p)?"v":"",why:sgn(p.over)+" vs PO"})+fld("Job",p.job.id,{sm:1})+fld("Bills",p.bills.length,{sm:1});
+    P.f=fld("PO amount",money(p.amt))+fld("Bills on this PO",money(p.billed),{sq:F.po.includes(p)?"v":"",why:poUse(p)})+fld("Job",p.job.id,{sm:1})+fld("Bills",p.bills.length,{sm:1});
     P.links=grp("Bills",p.bills,rBL)+grp("Job",[p.job],rJB);
     P.src=`<b>From</b> Job management, purchase orders · ${RUN}`;
   }else if(t==="HR"){const e=x;
     P.title=e.h.toFixed(1)+" hours, week of "+fd(e.wk-6);P.sub=e.crew.name+" · "+e.code;
-    P.f=fld("Hours",e.h.toFixed(1))+fld("Cost",money(e.h*COST),{why:"at $"+COST+"/h burdened"})+fld("Pay rate","$"+e.rate+"/h",{sm:1})+fld("Cost code",e.code,{sm:1});
+    P.f=fld("Hours",e.h.toFixed(1))+fld("Cost",money(e.h*e.rate*BURDEN),{why:"$"+e.rate+"/h pay \u00d7 "+BURDEN+", Ashcourt's burden rate"})+fld("Pay rate","$"+e.rate+"/h",{sm:1})+fld("Cost code",e.code,{sm:1});
     P.links=grp("Job",[e.job],rJB)+grp("Crew member",[e.crew],rCR);
     P.src=`<b>From</b> Timesheets; rate from the crew spreadsheet · ${RUN}<br><b>Checked against</b> weekly payroll totals`;
   }else if(t==="CR"){const c=x;const last4=c.hrs.filter(e=>e.wk>-28);
@@ -1079,12 +1098,12 @@ function render(){
   if(!stack.length){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;grpN=0;
   const m=mode();const full=m==="two"?2:1;
-  const trail=`<div class="trail"><button data-to="-1">Home</button>${stack.map((s,i)=>`<span class="sep">/</span><button data-to="${i}" class="${i===stack.length-1?"cur":""}">${glyph(glyphOf(s))}${esc(label(s))}</button>`).join("")}<span class="hint">Esc steps back</span><button class="x" data-to="-1" title="Close all">${xIcon()}</button></div>`;
+  const trail=`<div class="trail"><button data-to="-1">Home</button>${stack.map((s,i)=>`<span class="sep">/</span><button data-to="${i}" class="${i===stack.length-1?"cur":""}">${glyph(glyphOf(s))}${esc(label(s))}</button>`).join("")}<span class="hint">Esc steps back</span><button class="x" data-to="-1" title="Close all panels" aria-label="Close all panels">${xIcon()}</button></div>`;
   const cols=stack.map((s,i)=>{
     if(i<stack.length-full)return `<button class="spine" data-to="${i}" title="${esc(label(s))}">${glyph(glyphOf(s))}<span>${esc(label(s))}</span></button>`;
     const P=build(s.t,s.id);const isNew=fresh&&i===stack.length-1;
     return `<section class="panel${isNew?" new":""}" data-level="${i}">
-      <div class="ph">${glyph(P.g,"#F2F2F2")}<div class="code">${esc(P.code)} · ${esc(P.kind||TYPE_NAME[P.g]||"")}</div><button class="close" data-to="${i-1}" title="Close">${xIcon()}</button><h3>${esc(P.title)}</h3><div class="sub">${esc(P.sub)}</div></div>
+      <div class="ph">${glyph(P.g,"#F2F2F2")}<div class="code">${esc(P.code)} · ${esc(P.kind||TYPE_NAME[P.g]||"")}</div><button class="close" data-to="${i-1}" title="Close this panel" aria-label="Close this panel">${xIcon()}</button><h3>${esc(P.title)}</h3><div class="sub">${esc(P.sub)}</div></div>
       <div class="pb"><div class="fields">${P.f}</div>${P.fig}${P.links}</div>
       <div class="src">${P.src}</div></section>`;
   }).join("");
@@ -1095,7 +1114,7 @@ function render(){
     const sel=nx.t==="node"?`.row[data-node="${nx.id}"]`:`.row[data-t="${nx.t}"][data-id="${nx.id}"]:not([data-node])`;
     const r=p.querySelector(sel);if(r){r.classList.add("act");r.hidden=false;}});
 }
-function xIcon(){return `<svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="0" width="2" height="2" fill="currentColor"/><rect x="6" y="0" width="2" height="2" fill="currentColor"/><rect x="3" y="3" width="2" height="2" fill="currentColor"/><rect x="0" y="6" width="2" height="2" fill="currentColor"/><rect x="6" y="6" width="2" height="2" fill="currentColor"/></svg>`}
+function xIcon(){let r="";for(let i=0;i<7;i++){r+=`<rect x="${i*2}" y="${i*2}" width="2" height="2" fill="currentColor"/>`;if(i!==3)r+=`<rect x="${12-i*2}" y="${i*2}" width="2" height="2" fill="currentColor"/>`}return `<svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
 function syncHome(){
   const root=stack[0];
   document.querySelectorAll(".side .row,.kpi,#v-models .msrc .row,#v-models .mout .row").forEach(r=>r.classList.remove("act"));
@@ -1334,7 +1353,7 @@ function ageFigure(open){
 
 const invRow=v=>`<button class="row bi" data-t="IN" data-id="${v.id}">${glyph("IN")}<span class="id">${v.id}</span><span class="tx">${esc(v.cu.name)}<small class="hcol">${v.job.id}</small></span><span class="fg num dcol">${fd(v.iss)}</span><span class="fg num dcol">${fd(v.due)}</span><span class="fg num">${v.daysOut}${SQ(late(v)?"v":"")}</span><span class="fg num">${money(v.amt)}</span><span class="ch">&gt;</span></button>`;
 const wRow=w=>`<button class="row wrow" data-t="JB" data-id="${w.j.id}">${glyph("JB")}<span class="tx"><span class="t1">${esc(w.t1)}</span><span class="t2">${w.j.id} · ${esc(w.t2)}</span></span><span class="fg num">${kmoney(w.amt)}${SQ(w.days!=null&&w.days>T.dti?"v":"")}</span><span class="ch">&gt;</span></button>`;
-const poRow=p=>{const b=p.bills[p.bills.length-1];return row("BL",b.id,p.sup,p.id,sgn(p.over)+" · "+kmoney(p.billed-p.amt),p.over>T.po?"v":"")};
+const poRow=p=>{const b=p.bills[p.bills.length-1];return row("BL",b.id,p.sup,p.id,sgn(p.over)+" over · "+money(p.billed-p.amt),p.over>T.po?"v":"")};
 // rows past the limit stay hidden until "+ n more"; the click handler is the shared one
 function limited(items,fn,n,key){
   const rows=items.map((x,i)=>i<n?fn(x):fn(x).replace('<button class="row','<button hidden data-more="'+key+'" class="row')).join("");
@@ -1470,7 +1489,7 @@ const statusTx=j=>!j.done?pct(j.prog,0)+" done":j.status==="Finished, not invoic
 const statusSub=j=>!j.done?"to "+fd(j.finish):j.daysSinceFinish+" days ago";
 const COLS=[ // key, label, sort value, class
   ["id","Job",j=>j.id,""],["type","Work",j=>j.type,""],["cu","Customer",j=>j.cu.name,"dcol"],["st","Status",j=>j.done?2-billedPct(j):j.prog,"dcol"],
-  ["ct","Contract",j=>j.contract,"r dcol"],["bp","Billed",billedPct,"r dcol"],["mg","Margin",j=>j.margin,"r"],["hv","Hours",j=>j.hVar,"r"]];
+  ["ct","Contract",j=>j.contract,"r dcol"],["bp","Invoiced",billedPct,"r dcol"],["mg","Margin",j=>j.margin,"r"],["hv","Hours",j=>j.hVar,"r"]];
 let filt="all",sk=null,sd=1;
 const FILT=[["all","All",()=>true],["open","Open",isOpen],["done","Finished",j=>!isOpen(j)],["look","Worth a look",jobFlag]];
 
@@ -1480,7 +1499,7 @@ function jrow(j){
    +`<span class="tx">${esc(j.type)}<small class="mcol">${esc(j.cu.name)}</small></span>`
    +`<span class="tx dcol">${esc(j.cu.name)}</span>`
    +`<span class="tx dcol st">${statusTx(j)}<small>${statusSub(j)}</small></span>`
-   +`<span class="fg num dcol">${kmoney(j.contract)}</span>`
+   +`<span class="fg num dcol">${money(j.contract)}</span>`
    +`<span class="fg num dcol">${pct(billedPct(j),0)}${SQ(dti)}</span>`
    +`<span class="fg num">${pct(j.margin,0)}${SQ(marginSq(j))}</span>`
    +`<span class="fg num">${sgn(j.hVar)}${SQ(hourSq(j))}</span><span class="ch">&gt;</span></button>`;
